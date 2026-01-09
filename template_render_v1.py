@@ -2,13 +2,13 @@ import re
 
 text = $Template.Template_contenu or ""
 
-# 1) Balises tableau : {{X}}.[...]
+# 1) Table tags  : {{X}}.[...]
 table_re = re.compile(r"\{\{([A-Za-z0-9_]+)\}\}\.\[(.*?)\]", re.DOTALL)
 
-# 2) Balises simples/liste : {{X}} ou {{X}}.champ ou {{X}}.champ(sub)
+# 2)  Simple/list tag : {{X}} or {{X}}.field or {{X}}.field(sub)
 simple_re = re.compile(r"\{\{([A-Za-z0-9_]+)\}\}(?:\.([A-Za-z0-9_]+)(?:\(([^)]+)\))?)?")
 
-# token dans spec tableau: colId ou colId(subFieldId)
+# token in table spec : colId or colId(subFieldId)
 tok_re = re.compile(r"^([A-Za-z0-9_]+)(?:\(([^)]+)\))?$")
 
 def to_str(v):
@@ -45,7 +45,7 @@ def parse_img_args(arg_str):
   - "" / None
   - "320" -> w=320
   - "w=320;h=180;fit=cover;radius=12;shadow=...;border=..."
-  IMPORTANT: split uniquement sur ';' (rgba() contient des virgules)
+  IMPORTANT: split only on ';' (rgba() contains comas)
   """
   opts = {}
   s = (arg_str or "").strip()
@@ -110,10 +110,10 @@ def img_html(url, arg_str):
 
 def replace_img_tags(s):
   """
-  Remplace les occurrences:
+  Replace occurrencies:
     {{ColId}}.img
     {{ColId}}.img(...)
-  en gérant correctement les parenthèses imbriquées (ex: rgba(...)).
+  by correctly handling nested parentheses (ex: rgba(...)).
   """
   out = []
   i = 0
@@ -135,7 +135,7 @@ def replace_img_tags(s):
     col_id = s[start+2:end].strip()
 
     j = end + 2
-    # doit être suivi de ".img"
+    # must be followed by ".img"
     if not s.startswith(".img", j):
       out.append(s[start:end+2])
       i = end + 2
@@ -143,7 +143,7 @@ def replace_img_tags(s):
 
     j += 4  # après ".img"
 
-    # args optionnels (...)
+    # args optionnals (...)
     args = None
     if j < n and s[j] == "(":
       depth = 1
@@ -157,21 +157,21 @@ def replace_img_tags(s):
         k += 1
 
       if depth == 0:
-        # contenu entre j+1 et k-1
+        # content between j+1 et k-1
         args = s[j+1:k-1]
         i = k
       else:
-        # parenthèses non fermées -> on laisse tel quel
+        # parentheses unclosed -> we leave them this way
         out.append(s[start:end+2])
         i = end + 2
         continue
     else:
       i = j
 
-    # Résolution valeur + génération HTML
+    # Value resolution  +  HTML generation
     val = resolve_value(col_id)
     if is_list(val):
-      out.append("")  # pas géré pour liste ici
+      out.append("")  # not handled for list here
     else:
       out.append(img_html(to_str(val), args))
 
@@ -245,17 +245,17 @@ def replace_simple(m):
 
   val = resolve_value(col_id)
 
-  # Pas une liste -> remplacement simple
+  # Not a  list -> simple replacement
   if not is_list(val):
     return to_str(val)
 
   records = val or []
 
-  # Cas A : {{Liste}} -> bullets display value
+  # Use case A : {{list}} -> bullets display value
   if not field:
     return bullets(records)
 
-  # Cas B/C : {{Liste}}.field ou {{Liste}}.field(sub)
+  # Use case B/C : {{list}}.field or {{list}}.field(sub)
   out = []
   for r in records:
     v = getattr(r, field, None)
@@ -265,7 +265,7 @@ def replace_simple(m):
 
   return bullets(out)
 
-# Ordre : images (parser) -> tableaux -> reste
+# Order : images (parser) -> table -> others
 text = replace_img_tags(text)
 text = table_re.sub(replace_table, text)
 text = simple_re.sub(replace_simple, text)
