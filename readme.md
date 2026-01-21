@@ -55,7 +55,6 @@ Les valeurs sont résolues depuis :
 | Liste (puces) | `{{Auteurs}}` |
 | Champ de liste | `{{Auteurs}}.nom` |
 | Tableau | `{{Produits}}.[nom;prix]` |
-| Image | `{{Couverture}}.img(w=200;fit=cover)` |
 
 #### Limitations
 
@@ -86,7 +85,6 @@ Les valeurs sont résolues depuis :
 | Liste inline | `{{Tags}}.inline` |
 | Champ inline | `{{Items}}.label.inline` |
 | Inline en tableau | `{{Items}}.[tags.inline]` |
-| Image en tableau | `{{Items}}.[{{image}}.img(w=80)]` |
 
 #### Règles de rendu
 
@@ -163,7 +161,6 @@ Values are resolved from:
 | Bullet list | `{{Authors}}` |
 | List field | `{{Authors}}.name` |
 | Table | `{{Items}}.[name;price]` |
-| Image | `{{Cover}}.img(w=200;fit=cover)` |
 
 #### Limitations
 
@@ -193,7 +190,6 @@ Values are resolved from:
 | Inline list | `{{Tags}}.inline` |
 | Inline field | `{{Items}}.label.inline` |
 | Inline in tables | `{{Items}}.[tags.inline]` |
-| Image in table | `{{Items}}.[{{image}}.img(w=80)]` |
 
 #### Rendering Rules
 
