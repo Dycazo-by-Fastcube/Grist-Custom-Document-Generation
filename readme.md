@@ -8,7 +8,8 @@
 ### Présentation
 
 Ce dépôt contient plusieurs **versions d’un moteur de rendu de templates**
-écrit en Python pour Grist.  
+écrit en Python pour **Grist**. 
+
 Chaque version est fournie dans un **fichier distinct** et propose un niveau
 de fonctionnalités différent.
 
@@ -27,6 +28,8 @@ Les templates supportent notamment :
 - Accès imbriqué : `{{Liste}}.champ(sous_champ)`
 - Tableaux Markdown : `{{Liste}}.[col;col(sub)|Label]`
 - Images HTML : `{{Image}}.img(...)`
+- **Dates et datetimes formatées** : `{{Date}}.date(...)`, `{{Date}}.dt(...)`
+- **Rendu inline des listes** : suffixe `.inline`
 
 Les valeurs sont résolues depuis :
 1. L’enregistrement courant (`rec`)
@@ -106,6 +109,56 @@ Les valeurs sont résolues depuis :
 | Tableaux riches | V2 |
 | Compatibilité simple | V1 |
 | Mise en forme fine | V2 |
+| Formatage des dates | 2.1
+
+---
+
+---
+
+### Version 2.1 — Dates & Datetimes
+
+**Fichier :** `template_render_v2.1.py`
+
+Cette version étend V2 avec un moteur complet de formatage des dates et datetimes,
+localisé par langue.
+
+#### Nouvelles fonctionnalités
+
+🗓️ Support des suffixes `.date(...)` et `.dt(...)`  
+🗓️ Conversion automatique depuis `date`, `datetime`, chaînes ISO  
+🗓️ Aliases de formats prédéfinis  
+🗓️ Patterns personnalisés (`YYYY`, `DD`, `MMMM`, `dddd`, etc.)  
+🗓️ Localisation par langue (`FR`, `EN`, `DE`, `ES`, `IT`, `PT`)  
+🗓️ Utilisable partout (texte, listes, tableaux)  
+🗓️ Support des listes de dates  
+
+#### Syntaxes
+
+| Fonction | Exemple |
+|---------|---------|
+| Date courte | `{{StartDate}}.date(@short)` |
+| Date longue | `{{StartDate}}.date(@long)` |
+| Date complète | `{{StartDate}}.date(@full|FR)` |
+| ISO date | `{{StartDate}}.date(@iso)` |
+| Datetime ISO | `{{StartDate}}.dt(@iso_dt)` |
+| Pattern libre | `{{StartDate}}.date(dddd DD MMMM YYYY|EN)` |
+
+#### Aliases disponibles
+
+| Alias | Résultat |
+|------|----------|
+| `@short` | `DD/MM/YY` |
+| `@medium` | `DD MMM YYYY` |
+| `@long` | `DD MMMM YYYY` |
+| `@full` | `dddd DD MMMM YYYY` |
+| `@iso` | `YYYY-MM-DD` |
+| `@iso_dt` | `YYYY-MM-DD HH:mm` |
+| `@iso_dt_s` | `YYYY-MM-DD HH:mm:ss` |
+
+Les dates peuvent également être utilisées dans les tableaux :
+
+```md
+{{Orders}}.[created_at.date(@medium)|Date; total|Total]
 
 ---
 
@@ -211,9 +264,56 @@ Values are resolved from:
 | Advanced tables | V2 |
 | Lightweight usage | V1 |
 | Fine-grained formatting | V2 |
+| Date formatting | 2.1
 
 ---
 
+### Version 2.1 — Dates & Datetimes
+
+**File:** `template_render_v2.1.py`
+
+This version extends V2 with a full-featured, multilingual date and datetime
+formatting engine.
+
+#### New Features
+
+🗓️ `.date(...)` and `.dt(...)` suffixes  
+🗓️ Automatic conversion from `date`, `datetime`, and ISO strings  
+🗓️ Built-in format aliases  
+🗓️ Custom patterns (`YYYY`, `DD`, `MMMM`, `dddd`, etc.)  
+🗓️ Language localization (`FR`, `EN`, `DE`, `ES`, `IT`, `PT`)  
+🗓️ Usable everywhere (text, lists, tables)  
+🗓️ List-aware date rendering  
+
+#### Syntax
+
+| Feature | Example |
+|--------|---------|
+| Short date | `{{StartDate}}.date(@short)` |
+| Long date | `{{StartDate}}.date(@long)` |
+| Full date | `{{StartDate}}.date(@full|EN)` |
+| ISO date | `{{StartDate}}.date(@iso)` |
+| ISO datetime | `{{StartDate}}.dt(@iso_dt)` |
+| Custom pattern | `{{StartDate}}.date(dddd DD MMMM YYYY|EN)` |
+
+#### Available Aliases
+
+| Alias | Output |
+|------|--------|
+| `@short` | `DD/MM/YY` |
+| `@medium` | `DD MMM YYYY` |
+| `@long` | `DD MMMM YYYY` |
+| `@full` | `dddd DD MMMM YYYY` |
+| `@iso` | `YYYY-MM-DD` |
+| `@iso_dt` | `YYYY-MM-DD HH:mm` |
+| `@iso_dt_s` | `YYYY-MM-DD HH:mm:ss` |
+
+Dates can also be used inside tables:
+
+```md
+{{Orders}}.[created_at.date(@medium)|Date; total|Total]
+
+---
 ## Notes
 
 - Each version is self-contained
