@@ -158,7 +158,7 @@ localisé par langue.
 Les dates peuvent également être utilisées dans les tableaux :
 
 ```md
-{{Orders}}.[created_at.date(@medium)|Date; total|Total]
+{{Orders}}.[created_at.date(@medium)|Date; total|Total]```
 
 ---
 
@@ -311,7 +311,7 @@ formatting engine.
 Dates can also be used inside tables:
 
 ```md
-{{Orders}}.[created_at.date(@medium)|Date; total|Total]
+{{Orders}}.[created_at.date(@medium)|Date; total|Total]```
 
 ---
 ## Notes
