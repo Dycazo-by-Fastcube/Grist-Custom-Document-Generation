@@ -133,7 +133,6 @@ localisé par langue.
 🗓️ Support des listes de dates  
 
 #### Syntaxes
-
 | Fonction | Exemple |
 |---------|---------|
 | Date courte | `{{StartDate}}.date(@short)` |
@@ -142,6 +141,11 @@ localisé par langue.
 | ISO date | `{{StartDate}}.date(@iso)` |
 | Datetime ISO | `{{StartDate}}.dt(@iso_dt)` |
 | Pattern libre | `{{StartDate}}.date(dddd DD MMMM YYYY|EN)` |
+
+```md
+| Date complète | `{{StartDate}}.date(@full|FR)` |
+| Pattern libre | `{{StartDate}}.date(dddd DD MMMM YYYY|EN)` |
+```
 
 #### Aliases disponibles
 
@@ -292,10 +296,15 @@ formatting engine.
 |--------|---------|
 | Short date | `{{StartDate}}.date(@short)` |
 | Long date | `{{StartDate}}.date(@long)` |
-| Full date | `{{StartDate}}.date(@full|EN)` |
+| Full date | ```{{StartDate}}.date(@full`|`)` |
 | ISO date | `{{StartDate}}.date(@iso)` |
 | ISO datetime | `{{StartDate}}.dt(@iso_dt)` |
 | Custom pattern | `{{StartDate}}.date(dddd DD MMMM YYYY|EN)` |
+
+```md
+| Full date | `{{StartDate}}.date(@full|FR)` |
+| Custom pattern | `{{StartDate}}.date(dddd DD MMMM YYYY|EN)` |
+```
 
 #### Available Aliases
 
